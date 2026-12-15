@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 2,
+  "id": "standup",
+  "name": "Standup",
+  "version": "1.0.0",
+  "description": "El parte diario del equipo, a la hora que elijas: qué entregó cada agente, qué está bloqueado y cuánto costó. Te llega a la bandeja y, si el proyecto tiene Slack, a su canal. Si no pasó nada, no manda nada.",
+  "engines": { "mica": ">=0.139" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "capabilities": ["agents:read", "tasks:read", "usage:read", "report:send"],
+  "contributes": {
+    "panels": [{ "id": "standup", "title": "Standup", "entry": "panel.html" }]
+  },
+  "permissions": {
+    "read": ["almacen"],
+    "write": ["almacen"]
+  }
+}
