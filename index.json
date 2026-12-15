@@ -114,6 +114,55 @@
       "version": "1.0.0",
       "execution": "worker",
       "screenshots": []
+    },
+    {
+      "capabilities": [
+        "agents:read",
+        "tasks:read",
+        "usage:read",
+        "report:send",
+        "proceso:node",
+        "panel",
+        "read:almacen",
+        "write:almacen"
+      ],
+      "commit": "63d68a28b3b978d2cc05eeffd4f1eb37e8c3dced",
+      "contentHash": "7d6f48a2353de34b79d54d3e47a54ee365f229dc5f6bf3c04c03e0eb511b4ca4",
+      "description": "El parte diario del equipo, a la hora que elijas: qué entregó cada agente, qué está bloqueado y cuánto costó. Te llega a la bandeja y, si el proyecto tiene Slack, a su canal. Si no pasó nada, no manda nada.",
+      "execution": "worker",
+      "id": "standup",
+      "level": "oficial",
+      "name": "Standup",
+      "path": "plugins/standup",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "screenshots": [],
+      "type": "ritual",
+      "version": "1.0.0"
+    },
+    {
+      "capabilities": [
+        "agents:read",
+        "tasks:read",
+        "usage:read",
+        "report:send",
+        "proceso:node",
+        "panel",
+        "hook:agent.tool.before",
+        "read:almacen",
+        "write:almacen"
+      ],
+      "commit": "52e788e2c7da1112018bc19f4a4d505d78178177",
+      "contentHash": "b8fa488a11b99ae4856b234015a26c8fcdfbb92a4667a5b43f894ec5e60608bc",
+      "description": "Topes de gasto por agente, por día o por tarea, además del presupuesto del proyecto. Al 80 % te avisa; al 100 % te avisa y pausa a los agentes afectados (sin herramientas, salvo las de Mica) hasta que subas el tope. Los avisos llegan a tu bandeja y al Slack del proyecto. No cambia los límites del proyecto.",
+      "execution": "worker",
+      "id": "presupuesto",
+      "level": "oficial",
+      "name": "Presupuesto",
+      "path": "plugins/presupuesto",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "screenshots": [],
+      "type": "guardian",
+      "version": "1.0.0"
     }
   ]
 }
