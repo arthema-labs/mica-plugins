@@ -31,7 +31,24 @@ Una entrada que no cumple el formato se salta (Mica deja el motivo en su registr
 
 ## Añadir un plugin
 
-1. Su código en un repo público (este, en `plugins/<id>`, o el del autor).
-2. `mica plugin huella <carpeta del plugin>` en el commit que quieres publicar.
-3. Su entrada en `index.json` con ese commit y esa huella. Lo que pida su `mica-plugin.json` en `capabilities` tiene que estar en las de la entrada.
-4. PR a este repo. `oficial`: los mantiene Mica; `verificado`: revisado por Mica en ese commit; `comunidad`: sin revisar.
+Con una PR que añade su entrada a `index.json`. El código puede quedarse en tu repo (público, por `https`).
+
+1. Genera la entrada en el commit que quieres publicar, con el `micad` que trae Mica (en macOS, `/Applications/Mica.app/Contents/MacOS/micad`):
+
+   ```sh
+   micad catalogo entrada https://github.com/<tú>/<repo> <tag|rama|commit> --tipo <tipo> [--path <carpeta>]
+   ```
+
+   Resuelve la ref a su commit completo, calcula la huella y las capacidades que se deducen del manifiesto, y escribe la entrada con nivel `comunidad`. Puedes cambiar a mano `description` y `screenshots` (hasta 8, https o rutas de este repo).
+
+2. Pégala en `plugins` (orden alfabético por `id`) y abre la PR con la plantilla.
+3. La CI (`.github/workflows/comprobar.yml`) corre `micad catalogo comprobar` con las mismas comprobaciones que Mica al instalar: formato, commit, huella, manifiesto, capacidades y nivel. El informe sale en el resumen del job.
+4. Seguridad revisa la PR y deja su veredicto en ella; un mantenedor la fusiona. Al fusionarla sale en el catálogo de la app en unos 10 minutos y en la web en el siguiente despliegue.
+
+Para actualizar un plugin, otra PR con el commit nuevo y su huella. Uno `verificado` vuelve a pasar por Seguridad: la verificación es de un commit, no del autor.
+
+### Niveles
+
+- `comunidad`: sin revisar. Solo lo que corre aislado: temas, paneles y workers en Deno (manifiesto v2). Ni workers en Node ni servidores MCP.
+- `verificado`: Seguridad de Mica revisó ese commit. Cada commit nuevo vuelve a revisarse.
+- `oficial`: los mantiene Mica, en `plugins/` de este repo.

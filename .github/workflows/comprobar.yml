@@ -1,0 +1,65 @@
+# Comprueba cada PR al catálogo con el mismo código con que Mica instala (#200):
+# formato de index.json y, de las entradas nuevas o cambiadas, el commit fijado, la huella, el
+# manifiesto, las capacidades y las reglas del nivel. El informe sale en el resumen del job.
+#
+# Seguridad: pull_request (nunca pull_request_target): sin secretos y con el token en solo
+# lectura, también en las PR desde forks. El contenido de la PR (index.json) solo se lee como
+# datos. micad no sale de la PR: es el binario de Linux que Mica publica en una release de este
+# repo, comprobado con el sha256 fijado aquí. Una PR podría cambiar este archivo para que pase
+# siempre: por eso .github/ está en CODEOWNERS y Seguridad vuelve a correr la comprobación al
+# revisar.
+name: Comprobar el catálogo
+
+on:
+  pull_request:
+    paths: ["index.json", "plugins/**", ".github/workflows/comprobar.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # micad para Linux x86_64 de la primera versión con `micad catalogo comprobar`, publicado como
+  # asset de la release MICAD_TAG de este repo. Al publicar una versión nueva se cambian los dos.
+  MICAD_TAG: herramienta-v0.139.0
+  MICAD_SHA256: "cb121cd5f68e15883d107137e43033554d410e8997eeb942ed84ffc2942cd634"
+
+jobs:
+  comprobar:
+    name: index.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: catalogo
+          persist-credentials: false
+      - name: Bajar micad
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          curl -fsSL --proto =https --max-time 120 -o micad.tar.gz "https://github.com/$REPO/releases/download/$MICAD_TAG/micad-linux-x86_64.tar.gz"
+          echo "$MICAD_SHA256  micad.tar.gz" | sha256sum -c -
+          mkdir -p bin && tar -xzf micad.tar.gz -C bin micad && chmod 0755 bin/micad
+      - name: index.json de la base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        working-directory: catalogo
+        run: |
+          if [ -n "$BASE_REF" ] && git fetch --quiet --no-tags --depth=1 origin "refs/heads/$BASE_REF" && git show FETCH_HEAD:index.json > ../base.json; then
+            echo "base: $BASE_REF"
+          else
+            # Sin base (push a main o primera vez): se comprueba todo.
+            echo '{"catalogVersion":1,"plugins":[]}' > ../base.json
+          fi
+      - name: Comprobar
+        working-directory: catalogo
+        run: |
+          set -o pipefail
+          ../bin/micad catalogo comprobar index.json --antes ../base.json | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,5 @@
+# Quién tiene que aprobar (#200). Con la protección de rama «Require review from Code Owners»,
+# una PR que toque estos archivos necesita a uno de ellos.
+/.github/       @Danjavia
+/index.json     @Danjavia
+/plugins/       @Danjavia
