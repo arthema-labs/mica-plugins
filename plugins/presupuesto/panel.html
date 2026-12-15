@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <h1>Presupuesto</h1>
+    <p class="nota">
+      Topes de este proyecto, además del presupuesto de los límites de Mica (que no cambia). Al 80 % te avisa; al 100 % te avisa y pausa
+      a los agentes afectados: no pueden usar herramientas, salvo las de Mica para entregar o avisarte, hasta que subas el tope aquí.
+      Los avisos llegan a tu bandeja y, si el proyecto tiene Slack, a su canal. El coste llega tras cada respuesta, así que se puede
+      pasar por poco, nunca en silencio. Si el plugin se cae, no para a nadie: para un límite que no se salte nunca, usa el
+      presupuesto de los límites de Mica. Vacío: sin tope.
+    </p>
+    <form id="ajustes">
+      <label>Por agente (acumulado) <input type="number" id="porAgente" min="0.01" step="0.01" placeholder="sin tope" /> USD</label>
+      <label>Por día (todo el proyecto) <input type="number" id="porDia" min="0.01" step="0.01" placeholder="sin tope" /> USD</label>
+      <label>Por tarea <input type="number" id="porTarea" min="0.01" step="0.01" placeholder="sin tope" /> USD</label>
+      <button class="primario" type="submit">Guardar</button>
+      <span id="guardado" class="nota"></span>
+    </form>
+    <h2>Ahora</h2>
+    <p id="hoy" class="nota"></p>
+    <ul id="agentes"></ul>
+    <h2>Pausados</h2>
+    <ul id="pausados"></ul>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
