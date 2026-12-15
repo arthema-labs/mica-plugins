@@ -28,7 +28,7 @@ env:
   # micad para Linux x86_64 de la primera versión con `micad catalogo comprobar`, publicado como
   # asset de la release MICAD_TAG de este repo. Al publicar una versión nueva se cambian los dos.
   MICAD_TAG: herramienta-v0.139.0
-  MICAD_SHA256: "PENDIENTE"
+  MICAD_SHA256: "cb121cd5f68e15883d107137e43033554d410e8997eeb942ed84ffc2942cd634"
 
 jobs:
   comprobar:
