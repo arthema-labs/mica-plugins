@@ -1,0 +1,9 @@
+# Quién tiene que aprobar (#200). Con la protección de rama «Require review from Code Owners»,
+# una PR que toque estos archivos necesita a uno de ellos.
+#
+# PENDIENTE: el usuario o equipo de GitHub de los mantenedores (lo pone tech-lead o el humano).
+# Se queda así, sin dueños, hasta entonces: sin dueño, la regla no exige nada.
+#
+# /.github/       @<mantenedores>
+# /index.json     @<mantenedores>
+# /plugins/       @<mantenedores>
