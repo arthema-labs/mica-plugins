@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 2,
+  "id": "actas",
+  "name": "Actas",
+  "version": "1.0.0",
+  "description": "Graba una reunión, la transcribe en este equipo y la resume con Claude sin herramientas. Las decisiones y las tareas llegan a tu bandeja para aprobarlas; el acta se guarda en el proyecto y los agentes la encuentran con contexto_buscar.",
+  "engines": { "mica": ">=0.137" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "contributes": {
+    "panels": [{ "id": "actas", "title": "Actas", "entry": "panel.html" }]
+  },
+  "permissions": {
+    "microphone": true,
+    "context": true,
+    "read": ["almacen"],
+    "write": ["almacen"]
+  }
+}

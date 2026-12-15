@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <section id="grabar">
+      <h1>Actas</h1>
+      <p class="nota">
+        Graba el micrófono y el audio de la reunión, lo transcribe en este equipo (el audio no sale de aquí y se borra al
+        transcribir) y lo resume con Claude sin herramientas. Las decisiones y las tareas llegan a tu bandeja: nada entra en la
+        memoria ni en el tablero sin que lo apruebes. Las actas guardadas las pueden leer los agentes de este proyecto (y Mica
+        las adjunta a sus tareas), salvo las que marques como «no compartir».
+      </p>
+      <input id="titulo" placeholder="Título de la reunión" maxlength="200" />
+      <label class="aviso"><input type="checkbox" id="avisado" /> He avisado a los participantes de que grabo</label>
+      <label><input type="checkbox" id="privada" /> No compartir esta acta con los agentes</label>
+      <p>
+        <button id="empezar" class="primario" disabled>Grabar</button>
+        <button id="parar" hidden>Parar y hacer el acta</button>
+      </p>
+      <p id="estado" class="estado" role="status"></p>
+      <p id="modelo" hidden>
+        Falta el modelo de transcripción. <button id="descargar">Descargarlo…</button>
+      </p>
+    </section>
+    <section>
+      <h2>Actas del proyecto</h2>
+      <ul id="lista"><li class="vacio">Cargando…</li></ul>
+    </section>
+    <section id="detalle" hidden>
+      <h2 id="d-titulo"></h2>
+      <p id="d-resumen"></p>
+      <p id="d-sin" class="error" hidden></p>
+      <p><button id="d-resumir" hidden>Resumir otra vez</button></p>
+      <div id="d-decisiones-b" hidden>
+        <h3>Decisiones <span class="nota">(en tu bandeja, para la memoria)</span></h3>
+        <ul id="d-decisiones"></ul>
+      </div>
+      <div id="d-acciones-b" hidden>
+        <h3>Tareas <span class="nota">(en tu bandeja, para el tablero)</span></h3>
+        <ul id="d-acciones"></ul>
+      </div>
+      <p id="d-ocultos" class="nota"></p>
+      <label><input type="checkbox" id="d-privada" /> No compartir con los agentes de este proyecto</label>
+      <details>
+        <summary>Transcripción (enmascarada)</summary>
+        <pre id="d-texto"></pre>
+      </details>
+      <p><button id="d-borrar" class="peligro">Borrar el acta</button> <button id="d-cerrar">Cerrar</button></p>
+    </section>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
