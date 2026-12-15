@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "vigia",
+  "name": "Vigía",
+  "version": "1.0.0",
+  "description": "Worker de ejemplo: cuenta los cambios de estado de los agentes, avisa cuando uno te necesita y lo resume en ⌘K.",
+  "engines": { "mica": ">=0.38" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "capabilities": ["agents:read", "notifications:show", "storage:own"],
+  "contributes": {
+    "commands": [{ "id": "resumen", "title": "Vigía: resumen de los agentes" }]
+  }
+}

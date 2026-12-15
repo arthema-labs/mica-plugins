@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 1,
+  "id": "reloj",
+  "name": "Reloj",
+  "version": "1.0.0",
+  "description": "Servidor MCP de ejemplo: una herramienta que dice la hora en una zona horaria.",
+  "engines": { "mica": ">=0.33" },
+  "execution": "tools",
+  "contributes": {
+    "mcpServers": [
+      {
+        "id": "reloj",
+        "description": "Herramienta hora(zona)",
+        "command": "node",
+        "args": ["${pluginDir}/server.mjs"]
+      }
+    ]
+  }
+}

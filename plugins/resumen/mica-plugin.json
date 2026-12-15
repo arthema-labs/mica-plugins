@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "id": "resumen",
+  "name": "Resumen",
+  "version": "1.0.0",
+  "description": "Panel de ejemplo: agentes y tareas del proyecto, y una nota que se guarda.",
+  "engines": { "mica": ">=0.37" },
+  "execution": "ui",
+  "capabilities": ["agents:read", "tasks:read", "storage:own"],
+  "contributes": {
+    "panels": [{ "id": "resumen", "title": "Resumen", "entry": "panel.html" }]
+  }
+}

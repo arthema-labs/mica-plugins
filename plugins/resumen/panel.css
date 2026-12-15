@@ -1,0 +1,8 @@
+body { margin: 0; padding: 12px; font: 13px/1.4 -apple-system, sans-serif; color: var(--mica-text, #ddd); background: var(--mica-bg, #111); }
+h1 { font-size: 14px; margin: 0 0 8px; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mica-muted, #888); margin: 14px 0 4px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 3px 0; border-bottom: 1px solid var(--mica-line, #333); }
+.vacio { color: var(--mica-muted, #888); }
+.estado { color: var(--mica-accent, #7cd6c4); font-size: 11px; margin-left: 6px; }
+textarea { width: 100%; box-sizing: border-box; background: var(--mica-panel, #222); color: inherit; border: 1px solid var(--mica-line, #333); border-radius: 6px; padding: 6px; font: inherit; }

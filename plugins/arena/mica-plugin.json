@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 1,
+  "id": "arena",
+  "name": "Arena",
+  "version": "1.0.0",
+  "description": "Tema claro de ejemplo, en tonos arena.",
+  "engines": { "mica": ">=0.33" },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "arena",
+        "name": "Arena",
+        "kind": "light",
+        "colors": {
+          "bg": "#f6f1e7", "panel": "#efe7d8", "line": "#ddd2bd", "text": "#2f2a22", "muted": "#7b715f",
+          "accent": "#1f7a6d", "danger": "#b4443a",
+          "st-working": "#2c6fb0", "st-blocked": "#b8741a", "st-done": "#1f7a6d", "st-idle": "#8d8370", "st-error": "#b4443a"
+        },
+        "terminal": {
+          "background": "#f6f1e7", "foreground": "#2f2a22", "cursor": "#1f7a6d", "selectionBackground": "#e3d7bf",
+          "black": "#2f2a22", "red": "#b4443a", "green": "#4f7a28", "yellow": "#a26b10", "blue": "#2c6fb0", "magenta": "#8a4a9c", "cyan": "#1f7a6d", "white": "#efe7d8"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "manifestVersion": 1,
+  "id": "guardian",
+  "name": "Guardián",
+  "version": "1.0.0",
+  "description": "Hooks de ejemplo: niega borrados recursivos y escribir en .env; manda a revisión los mensajes que hablan de producción.",
+  "engines": { "mica": ">=0.39" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "contributes": {
+    "hooks": [
+      { "event": "agent.tool.before", "onError": "deny" },
+      { "event": "message.before" }
+    ]
+  }
+}
