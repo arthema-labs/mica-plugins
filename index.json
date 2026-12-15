@@ -3,6 +3,28 @@
   "name": "Catálogo de Mica",
   "plugins": [
     {
+      "id": "actas",
+      "name": "Actas",
+      "description": "Graba una reunión, la transcribe en este equipo y la resume con Claude sin herramientas. Las decisiones y las tareas llegan a tu bandeja para aprobarlas; el acta se guarda en el proyecto y los agentes la encuentran con contexto_buscar.",
+      "type": "contexto",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/actas",
+      "commit": "c2b08ca6e25e75c759da4973829253205df4e64e",
+      "contentHash": "9db431b020aad7858e6b82c044dc55cba64a9898e9029d460212fdf076045b2e",
+      "capabilities": [
+        "proceso:node",
+        "panel",
+        "read:almacen",
+        "write:almacen",
+        "microphone",
+        "context"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    },
+    {
       "id": "arena",
       "name": "Arena",
       "description": "Tema claro de ejemplo, en tonos arena.",
