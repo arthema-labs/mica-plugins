@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 2,
+  "id": "presupuesto",
+  "name": "Presupuesto",
+  "version": "1.0.0",
+  "description": "Topes de gasto por agente, por día o por tarea, además del presupuesto del proyecto. Al 80 % te avisa; al 100 % te avisa y pausa a los agentes afectados (sin herramientas, salvo las de Mica) hasta que subas el tope. Los avisos llegan a tu bandeja y al Slack del proyecto. No cambia los límites del proyecto.",
+  "engines": { "mica": ">=0.139" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "capabilities": ["agents:read", "tasks:read", "usage:read", "report:send"],
+  "contributes": {
+    "panels": [{ "id": "presupuesto", "title": "Presupuesto", "entry": "panel.html" }],
+    "hooks": [{ "event": "agent.tool.before" }]
+  },
+  "permissions": {
+    "read": ["almacen"],
+    "write": ["almacen"]
+  }
+}
