@@ -1,0 +1,97 @@
+{
+  "catalogVersion": 1,
+  "name": "Catálogo de Mica",
+  "plugins": [
+    {
+      "id": "arena",
+      "name": "Arena",
+      "description": "Tema claro de ejemplo, en tonos arena.",
+      "type": "tema",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/arena",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "04bed7448acbf53a3cc2521aeaad03ea1b74d8e447733167158af04ff1407e8b",
+      "capabilities": [],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "data",
+      "screenshots": []
+    },
+    {
+      "id": "guardian",
+      "name": "Guardián",
+      "description": "Hooks de ejemplo: niega borrados recursivos y escribir en .env; manda a revisión los mensajes que hablan de producción.",
+      "type": "guardian",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/guardian",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "d892e4157d66b9e67fda228e8bf4d8d767e35ea88ab693074ad0477a9508f9e5",
+      "capabilities": [
+        "proceso:node",
+        "hook:agent.tool.before",
+        "hook:message.before"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    },
+    {
+      "id": "reloj",
+      "name": "Reloj",
+      "description": "Servidor MCP de ejemplo: una herramienta que dice la hora en una zona horaria.",
+      "type": "herramientas",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/reloj",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "c2fd61633d8c552df550915cd4a213ef9a51e8b8f3c38800dd811e9b9218a9b9",
+      "capabilities": [
+        "mcp:servidor"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "tools",
+      "screenshots": []
+    },
+    {
+      "id": "resumen",
+      "name": "Resumen",
+      "description": "Panel de ejemplo: agentes y tareas del proyecto, y una nota que se guarda.",
+      "type": "vista",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/resumen",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "174a37b765e39eadc18e216ed8fc8ec23c76c831a30615c19d07b30248f21480",
+      "capabilities": [
+        "agents:read",
+        "tasks:read",
+        "storage:own",
+        "panel"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "ui",
+      "screenshots": []
+    },
+    {
+      "id": "vigia",
+      "name": "Vigía",
+      "description": "Worker de ejemplo: cuenta los cambios de estado de los agentes, avisa cuando uno te necesita y lo resume en ⌘K.",
+      "type": "entrada-salida",
+      "repo": "https://github.com/Danjavia/mica-plugins",
+      "path": "plugins/vigia",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "d5404bf720417ec77bae32fd3ff391b2e312186c6b22caacc5a3c2186fbcb38e",
+      "capabilities": [
+        "agents:read",
+        "notifications:show",
+        "storage:own",
+        "proceso:node"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    }
+  ]
+}
