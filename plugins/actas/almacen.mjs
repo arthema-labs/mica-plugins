@@ -180,3 +180,24 @@ export async function render(store, id) {
   if (text.length > MAX_GET) text = text.slice(0, MAX_GET) + "\n… (recortada)";
   return { title: `Acta del ${fecha(a.at)}: ${a.title}`, text };
 }
+
+const ESTADO_TAREA = { open: "abierta", claimed: "en curso", done: "hecha" };
+
+/// Qué fue de una decisión o tarea propuesta en la bandeja (#198), en una frase, a partir de lo
+/// que da audio.links. Sin enlace (una Mica anterior a 0.138, o una propuesta que no cupo): null.
+export function destino(link) {
+  if (!link || typeof link !== "object") return null;
+  if (link.state === "descartado") return "descartada";
+  if (link.state === "propuesto") return "pendiente en tu bandeja";
+  if (link.kind === "decision") return link.memory ? `en la memoria: ${link.memory}` : "aprobada";
+  if (link.task == null) return "aprobada";
+  const st = ESTADO_TAREA[link.taskStatus] ?? "en el tablero";
+  return `tarea #${link.task} (${st})`;
+}
+
+/// Los enlaces por id de propuesta y tipo, para pintarlos al lado de cada decisión y tarea.
+export function porPropuesta(links) {
+  const out = { decision: new Map(), accion: new Map() };
+  for (const l of Array.isArray(links) ? links : []) if (out[l?.kind]) out[l.kind].set(l.proposal, l);
+  return out;
+}

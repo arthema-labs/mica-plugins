@@ -17,7 +17,7 @@ const motivo = (e) => (e && e.message) || String(e);
 let grabando = null;
 let abierta = null;
 
-function li(text, extra) {
+function li(text, extra, after) {
   const el = document.createElement("li");
   if (extra) {
     const s = document.createElement("span");
@@ -26,6 +26,12 @@ function li(text, extra) {
     el.append(s);
   }
   el.append(document.createTextNode(text));
+  if (after) {
+    const s = document.createElement("span");
+    s.className = "destino";
+    s.textContent = after;
+    el.append(s);
+  }
   return el;
 }
 
@@ -35,7 +41,14 @@ async function pintarLista() {
   ul.replaceChildren();
   if (!lista.length) return ul.append(li("Aún no hay actas en este proyecto."));
   for (const a of lista) {
-    const el = li(`${a.title}${a.ok ? "" : " · sin resumen"}`, new Date(a.at).toLocaleDateString());
+    const cuenta = [a.decisions.length && `${a.decisions.length} decisiones`, a.actions.length && `${a.actions.length} tareas`].filter(Boolean).join(" · ");
+    const el = li(`${a.title}${a.ok ? "" : " · sin resumen"}${a.private ? " · no compartida" : ""}`, new Date(a.at).toLocaleDateString(), cuenta);
+    if (a.snippet) {
+      const p = document.createElement("div");
+      p.className = "snip";
+      p.textContent = a.snippet;
+      el.append(p);
+    }
     el.onclick = () => abrir(a.id);
     ul.append(el);
   }
@@ -51,9 +64,12 @@ async function abrir(id) {
   $("d-sin").hidden = a.ok;
   $("d-sin").textContent = a.ok ? "" : `Sin resumen: ${a.reason}`;
   $("d-resumir").hidden = a.ok;
-  for (const [k, items] of [["decisiones", a.decisions], ["acciones", a.actions]]) {
+  // Qué fue de cada una en la bandeja (#198). Con una Mica sin audio.links, solo el título.
+  const links = actas.porPropuesta(await mica.call("audio.links", { id }).catch(() => []));
+  if (abierta?.id !== id) return;
+  for (const [k, kind, items] of [["decisiones", "decision", a.decisions], ["acciones", "accion", a.actions]]) {
     $(`d-${k}-b`).hidden = !items.length;
-    $(`d-${k}`).replaceChildren(...items.map((d) => li(d.title)));
+    $(`d-${k}`).replaceChildren(...items.map((d) => li(d.title, null, actas.destino(links[kind].get(d.id)))));
   }
   $("d-ocultos").textContent = a.masked ? `${a.masked === 1 ? "Se ocultó 1 secreto" : `Se ocultaron ${a.masked} secretos`} (${a.maskedKinds.join(", ")}): aquí nunca está el valor.` : "";
   $("d-privada").checked = a.private === true;
