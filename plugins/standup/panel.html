@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <h1>Standup</h1>
+    <p class="nota">
+      Cada día a tu hora, el parte de este proyecto: qué entregó cada agente, qué está bloqueado y cuánto costó desde el parte
+      anterior. Te llega a la bandeja y, si el proyecto tiene Slack, a su canal (en horas de no molestar, se guarda para luego). Si no
+      pasó nada, no manda nada.
+    </p>
+    <form id="ajustes">
+      <label><input type="checkbox" id="activo" /> Mandar el parte cada día</label>
+      <label>A las <input type="time" id="hora" required /></label>
+      <fieldset id="dias">
+        <legend>Días</legend>
+      </fieldset>
+      <button class="primario" type="submit">Guardar</button>
+      <span id="guardado" class="nota"></span>
+    </form>
+    <p>
+      <button id="ver">Ver cómo saldría ahora</button>
+      <button id="enviar">Enviarlo ahora</button>
+    </p>
+    <h2 id="titulo-parte">Último parte</h2>
+    <pre id="parte" class="parte">Todavía no hay ninguno.</pre>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
