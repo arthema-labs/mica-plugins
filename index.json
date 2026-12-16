@@ -59,6 +59,27 @@
       "screenshots": []
     },
     {
+      "id": "notas",
+      "name": "Notas",
+      "description": "Proveedor de contexto de ejemplo: los agentes buscan en las notas del plugin con contexto_buscar, y al crear una tarea Mica adjunta la nota relacionada. También cuenta las tareas creadas y entregadas.",
+      "type": "contexto",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "path": "plugins/notas",
+      "commit": "bee88b6243104fb0550f8362e73b20b51b640b5a",
+      "contentHash": "3af902e5613eb3c11739c65b00374d4296fa2bcfdb2e71408c8ee4f1818f383a",
+      "capabilities": [
+        "proceso:node",
+        "read:plugin",
+        "context",
+        "event:task.created",
+        "event:task.done"
+      ],
+      "level": "comunidad",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    },
+    {
       "id": "reloj",
       "name": "Reloj",
       "description": "Servidor MCP de ejemplo: una herramienta que dice la hora en una zona horaria.",

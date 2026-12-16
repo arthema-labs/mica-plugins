@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 2,
+  "id": "notas",
+  "name": "Notas",
+  "version": "1.0.0",
+  "description": "Proveedor de contexto de ejemplo: los agentes buscan en las notas del plugin con contexto_buscar, y al crear una tarea Mica adjunta la nota relacionada. También cuenta las tareas creadas y entregadas.",
+  "engines": { "mica": ">=0.136" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "contributes": {
+    "commands": [{ "id": "resumen", "title": "Notas: qué hay y qué ha visto" }]
+  },
+  "permissions": {
+    "read": ["plugin"],
+    "context": true,
+    "events": ["task.created", "task.done"]
+  }
+}
