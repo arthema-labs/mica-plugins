@@ -59,6 +59,52 @@
       "screenshots": []
     },
     {
+      "id": "notas",
+      "name": "Notas",
+      "description": "Proveedor de contexto de ejemplo: los agentes buscan en las notas del plugin con contexto_buscar, y al crear una tarea Mica adjunta la nota relacionada. También cuenta las tareas creadas y entregadas.",
+      "type": "contexto",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "path": "plugins/notas",
+      "commit": "bee88b6243104fb0550f8362e73b20b51b640b5a",
+      "contentHash": "3af902e5613eb3c11739c65b00374d4296fa2bcfdb2e71408c8ee4f1818f383a",
+      "capabilities": [
+        "proceso:node",
+        "read:plugin",
+        "context",
+        "event:task.created",
+        "event:task.done"
+      ],
+      "level": "comunidad",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    },
+    {
+      "capabilities": [
+        "agents:read",
+        "tasks:read",
+        "usage:read",
+        "report:send",
+        "proceso:node",
+        "panel",
+        "hook:agent.tool.before",
+        "read:almacen",
+        "write:almacen"
+      ],
+      "commit": "52e788e2c7da1112018bc19f4a4d505d78178177",
+      "contentHash": "b8fa488a11b99ae4856b234015a26c8fcdfbb92a4667a5b43f894ec5e60608bc",
+      "description": "Topes de gasto por agente, por día o por tarea, además del presupuesto del proyecto. Al 80 % te avisa; al 100 % te avisa y pausa a los agentes afectados (sin herramientas, salvo las de Mica) hasta que subas el tope. Los avisos llegan a tu bandeja y al Slack del proyecto. No cambia los límites del proyecto.",
+      "execution": "worker",
+      "id": "presupuesto",
+      "level": "oficial",
+      "name": "Presupuesto",
+      "path": "plugins/presupuesto",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "screenshots": [],
+      "type": "guardian",
+      "version": "1.0.0"
+    },
+    {
       "id": "reloj",
       "name": "Reloj",
       "description": "Servidor MCP de ejemplo: una herramienta que dice la hora en una zona horaria.",
@@ -96,26 +142,6 @@
       "screenshots": []
     },
     {
-      "id": "vigia",
-      "name": "Vigía",
-      "description": "Worker de ejemplo: cuenta los cambios de estado de los agentes, avisa cuando uno te necesita y lo resume en ⌘K.",
-      "type": "entrada-salida",
-      "repo": "https://github.com/arthema-labs/mica-plugins",
-      "path": "plugins/vigia",
-      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
-      "contentHash": "d5404bf720417ec77bae32fd3ff391b2e312186c6b22caacc5a3c2186fbcb38e",
-      "capabilities": [
-        "agents:read",
-        "notifications:show",
-        "storage:own",
-        "proceso:node"
-      ],
-      "level": "oficial",
-      "version": "1.0.0",
-      "execution": "worker",
-      "screenshots": []
-    },
-    {
       "capabilities": [
         "agents:read",
         "tasks:read",
@@ -140,29 +166,44 @@
       "version": "1.0.0"
     },
     {
+      "id": "vigia",
+      "name": "Vigía",
+      "description": "Worker de ejemplo: cuenta los cambios de estado de los agentes, avisa cuando uno te necesita y lo resume en ⌘K.",
+      "type": "entrada-salida",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "path": "plugins/vigia",
+      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "contentHash": "d5404bf720417ec77bae32fd3ff391b2e312186c6b22caacc5a3c2186fbcb38e",
       "capabilities": [
         "agents:read",
-        "tasks:read",
-        "usage:read",
-        "report:send",
-        "proceso:node",
-        "panel",
-        "hook:agent.tool.before",
-        "read:almacen",
-        "write:almacen"
+        "notifications:show",
+        "storage:own",
+        "proceso:node"
       ],
-      "commit": "52e788e2c7da1112018bc19f4a4d505d78178177",
-      "contentHash": "b8fa488a11b99ae4856b234015a26c8fcdfbb92a4667a5b43f894ec5e60608bc",
-      "description": "Topes de gasto por agente, por día o por tarea, además del presupuesto del proyecto. Al 80 % te avisa; al 100 % te avisa y pausa a los agentes afectados (sin herramientas, salvo las de Mica) hasta que subas el tope. Los avisos llegan a tu bandeja y al Slack del proyecto. No cambia los límites del proyecto.",
-      "execution": "worker",
-      "id": "presupuesto",
       "level": "oficial",
-      "name": "Presupuesto",
-      "path": "plugins/presupuesto",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
+    },
+    {
+      "id": "voz-deepgram",
+      "name": "Voz de Deepgram",
+      "description": "Lee en voz alta las respuestas del orquestador con las voces Aura-2 de Deepgram (español e inglés). El texto va a Deepgram con tu clave, a través de Mica; Deepgram cobra por carácter en tu cuenta.",
+      "type": "entrada-salida",
       "repo": "https://github.com/arthema-labs/mica-plugins",
-      "screenshots": [],
-      "type": "guardian",
-      "version": "1.0.0"
+      "path": "plugins/voz-deepgram",
+      "commit": "9e1c175c5e2651e4cce9acfd70fbea0ad51f5565",
+      "contentHash": "7ab82ca67cd2194531fb56896bcacd65ca3027e43e2fd2174f455eb73159789e",
+      "capabilities": [
+        "voice",
+        "proceso:node",
+        "voice:nube",
+        "key:deepgram"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
     }
   ]
 }
