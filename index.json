@@ -114,6 +114,26 @@
       "version": "1.0.0",
       "execution": "worker",
       "screenshots": []
+    },
+    {
+      "id": "voz-deepgram",
+      "name": "Voz de Deepgram",
+      "description": "Lee en voz alta las respuestas del orquestador con las voces Aura-2 de Deepgram (español e inglés). El texto va a Deepgram con tu clave, a través de Mica; Deepgram cobra por carácter en tu cuenta.",
+      "type": "entrada-salida",
+      "repo": "https://github.com/arthema-labs/mica-plugins",
+      "path": "plugins/voz-deepgram",
+      "commit": "9e1c175c5e2651e4cce9acfd70fbea0ad51f5565",
+      "contentHash": "7ab82ca67cd2194531fb56896bcacd65ca3027e43e2fd2174f455eb73159789e",
+      "capabilities": [
+        "voice",
+        "proceso:node",
+        "voice:nube",
+        "key:deepgram"
+      ],
+      "level": "oficial",
+      "version": "1.0.0",
+      "execution": "worker",
+      "screenshots": []
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 2,
+  "id": "voz-deepgram",
+  "name": "Voz de Deepgram",
+  "version": "1.0.0",
+  "description": "Lee en voz alta las respuestas del orquestador con las voces Aura-2 de Deepgram, en español (España, México, Colombia, Argentina y Latinoamérica) e inglés. El texto se envía a Deepgram con tu propia clave, a través de Mica: el plugin no la ve. Deepgram cobra por carácter leído en tu cuenta (del orden de 30 $ por millón de caracteres; mira su precio actual).",
+  "engines": { "mica": ">=0.145" },
+  "execution": "worker",
+  "main": "worker.mjs",
+  "capabilities": ["voice"],
+  "voice": { "languages": ["es-ES", "es-MX", "es-CO", "es-AR", "es-419", "en-US", "en-GB", "en-AU"], "local": false },
+  "permissions": { "apiKeys": ["deepgram"] }
+}
