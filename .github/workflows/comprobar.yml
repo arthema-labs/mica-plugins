@@ -27,8 +27,8 @@ concurrency:
 env:
   # micad para Linux x86_64 de la primera versión con `micad catalogo comprobar`, publicado como
   # asset de la release MICAD_TAG de este repo. Al publicar una versión nueva se cambian los dos.
-  MICAD_TAG: herramienta-v0.148.0
-  MICAD_SHA256: "43fb058ad846905fc5ebad2fd486035b99de328e78aa393a0c246f9cd9abb4cc"
+  MICAD_TAG: herramienta-v0.149.0
+  MICAD_SHA256: "69162d53c3a13e83e961418db7f8051570cd91197da5035af2cbe39e2537508b"
 
 jobs:
   comprobar:
