@@ -2,6 +2,8 @@
 
 Los plugins que Mica lista en ⌘K → «Plugins…» → Catálogo, en `mica plugin catalogo` y en la web (`/plugins`). Mica lee `index.json` de este repo, instala cada plugin **fijado a su commit** y comprueba que sus archivos tienen **la huella** publicada; si no coinciden, no lo instala.
 
+**¿Quieres crear un plugin?** Empieza por la [guía para crear plugins](https://mica.djvxai.space/plugins/guia/) ([English](https://mica.djvxai.space/plugins/guide/)): tipos de plugin, modelo de seguridad, permisos y un tutorial de principio a fin. La API del worker está en la [referencia](https://mica.djvxai.space/plugins/referencia/) ([English](https://mica.djvxai.space/plugins/reference/)).
+
 ## `index.json` (`catalogVersion: 1`)
 
 ```jsonc
