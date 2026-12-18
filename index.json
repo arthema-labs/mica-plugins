@@ -44,20 +44,20 @@
     {
       "id": "guardian",
       "name": "Guardián",
-      "description": "Hooks de ejemplo: niega borrados recursivos y escribir en .env; manda a revisión los mensajes que hablan de producción.",
+      "description": "Hooks de ejemplo: niega `rm -rf` (también `rm -fr` y las banderas juntas) y escribir en .env; manda a revisión los mensajes que hablan de producción.",
       "type": "guardian",
       "repo": "https://github.com/arthema-labs/mica-plugins",
       "path": "plugins/guardian",
-      "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
-      "contentHash": "d892e4157d66b9e67fda228e8bf4d8d767e35ea88ab693074ad0477a9508f9e5",
-      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
+      "commit": "57b49d89d10e85731648f48440506cba9280007c",
+      "contentHash": "b0077178a730ea11f8bb2bbdf78f68e27367081f73f8d3927c36e0d7de210d9a",
+      "reviewedCommit": "57b49d89d10e85731648f48440506cba9280007c",
       "capabilities": [
         "proceso:node",
         "hook:agent.tool.before",
         "hook:message.before"
       ],
       "level": "oficial",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "execution": "worker",
       "screenshots": []
     },
