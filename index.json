@@ -11,6 +11,7 @@
       "path": "plugins/actas",
       "commit": "bce05ebef7ae21d896167ece175fa296ebe174ed",
       "contentHash": "209f2133ef7aaf4a7e0ae16a4dd1e4ad583cbce2ddd22ab22f00b50280e70c06",
+      "reviewedCommit": "bce05ebef7ae21d896167ece175fa296ebe174ed",
       "capabilities": [
         "proceso:node",
         "panel",
@@ -33,6 +34,7 @@
       "path": "plugins/arena",
       "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "contentHash": "04bed7448acbf53a3cc2521aeaad03ea1b74d8e447733167158af04ff1407e8b",
+      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "capabilities": [],
       "level": "oficial",
       "version": "1.0.0",
@@ -48,6 +50,7 @@
       "path": "plugins/guardian",
       "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "contentHash": "d892e4157d66b9e67fda228e8bf4d8d767e35ea88ab693074ad0477a9508f9e5",
+      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "capabilities": [
         "proceso:node",
         "hook:agent.tool.before",
@@ -93,6 +96,7 @@
       ],
       "commit": "52e788e2c7da1112018bc19f4a4d505d78178177",
       "contentHash": "b8fa488a11b99ae4856b234015a26c8fcdfbb92a4667a5b43f894ec5e60608bc",
+      "reviewedCommit": "52e788e2c7da1112018bc19f4a4d505d78178177",
       "description": "Topes de gasto por agente, por día o por tarea, además del presupuesto del proyecto. Al 80 % te avisa; al 100 % te avisa y pausa a los agentes afectados (sin herramientas, salvo las de Mica) hasta que subas el tope. Los avisos llegan a tu bandeja y al Slack del proyecto. No cambia los límites del proyecto.",
       "execution": "worker",
       "id": "presupuesto",
@@ -113,6 +117,7 @@
       "path": "plugins/reloj",
       "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "contentHash": "c2fd61633d8c552df550915cd4a213ef9a51e8b8f3c38800dd811e9b9218a9b9",
+      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "capabilities": [
         "mcp:servidor"
       ],
@@ -130,6 +135,7 @@
       "path": "plugins/resumen",
       "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "contentHash": "174a37b765e39eadc18e216ed8fc8ec23c76c831a30615c19d07b30248f21480",
+      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "capabilities": [
         "agents:read",
         "tasks:read",
@@ -154,6 +160,7 @@
       ],
       "commit": "63d68a28b3b978d2cc05eeffd4f1eb37e8c3dced",
       "contentHash": "7d6f48a2353de34b79d54d3e47a54ee365f229dc5f6bf3c04c03e0eb511b4ca4",
+      "reviewedCommit": "63d68a28b3b978d2cc05eeffd4f1eb37e8c3dced",
       "description": "El parte diario del equipo, a la hora que elijas: qué entregó cada agente, qué está bloqueado y cuánto costó. Te llega a la bandeja y, si el proyecto tiene Slack, a su canal. Si no pasó nada, no manda nada.",
       "execution": "worker",
       "id": "standup",
@@ -174,6 +181,7 @@
       "path": "plugins/vigia",
       "commit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "contentHash": "d5404bf720417ec77bae32fd3ff391b2e312186c6b22caacc5a3c2186fbcb38e",
+      "reviewedCommit": "387f3961c1ad697198d635d443289a9a9d8c6303",
       "capabilities": [
         "agents:read",
         "notifications:show",
@@ -194,6 +202,7 @@
       "path": "plugins/voz-deepgram",
       "commit": "9e1c175c5e2651e4cce9acfd70fbea0ad51f5565",
       "contentHash": "7ab82ca67cd2194531fb56896bcacd65ca3027e43e2fd2174f455eb73159789e",
+      "reviewedCommit": "9e1c175c5e2651e4cce9acfd70fbea0ad51f5565",
       "capabilities": [
         "voice",
         "proceso:node",
