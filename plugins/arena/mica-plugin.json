@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "arena",
   "name": "Arena",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tema claro de ejemplo, en tonos arena.",
   "engines": { "mica": ">=0.33" },
   "execution": "data",
@@ -13,13 +13,14 @@
         "name": "Arena",
         "kind": "light",
         "colors": {
-          "bg": "#f6f1e7", "panel": "#efe7d8", "line": "#ddd2bd", "text": "#2f2a22", "muted": "#7b715f",
-          "accent": "#1f7a6d", "danger": "#b4443a",
-          "st-working": "#2c6fb0", "st-blocked": "#b8741a", "st-done": "#1f7a6d", "st-idle": "#8d8370", "st-error": "#b4443a"
+          "bg": "#f6f1e7", "panel": "#efe7d8", "line": "#ddd2bd", "text": "#2f2a22", "muted": "#625a4c",
+          "accent": "#1a665c", "danger": "#9c3b32",
+          "st-working": "#255d93", "st-blocked": "#7f5012", "st-done": "#1a665c", "st-idle": "#625a4c", "st-error": "#9c3b32"
         },
         "terminal": {
-          "background": "#f6f1e7", "foreground": "#2f2a22", "cursor": "#1f7a6d", "selectionBackground": "#e3d7bf",
-          "black": "#2f2a22", "red": "#b4443a", "green": "#4f7a28", "yellow": "#a26b10", "blue": "#2c6fb0", "magenta": "#8a4a9c", "cyan": "#1f7a6d", "white": "#efe7d8"
+          "background": "#f6f1e7", "foreground": "#2f2a22", "cursor": "#1a665c", "selectionBackground": "#e3d7bf",
+          "black": "#2f2a22", "red": "#9c3b32", "green": "#416421", "yellow": "#7d520c", "blue": "#255d93", "magenta": "#7e438e", "cyan": "#1a665c", "white": "#efe7d8",
+          "brightBlack": "#625a4c", "brightRed": "#9c3b32", "brightGreen": "#416421", "brightYellow": "#7d520c", "brightBlue": "#255d93", "brightMagenta": "#7e438e", "brightCyan": "#1a665c", "brightWhite": "#efe7d8"
         }
       }
     ]
